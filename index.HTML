@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Secret Obsession</title>
+
+  <!-- =========================
+       META PIXEL
+       ========================= -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '4095737977347067');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=4095737977347067&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    :root{
+      --red:#d32f2f;
+      --text:#111;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --line:#e5e7eb;
+      --green:#20b120;
+      --max: 920px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    /* Top bar */
+    .topbar{
+      background:var(--red);
+      color:#fff;
+      font-size:13px;
+      padding:10px 14px;
+      text-align:center;
+    }
+
+    /* Advertorial track */
+    .track{
+      border-bottom:1px solid var(--line);
+      background:#fff;
+    }
+    .track-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:10px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      gap:12px;
+    }
+    .crumb{
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .crumb b{color:#111}
+    .progress{
+      width:220px;
+      height:10px;
+      background:#f3f4f6;
+      border:1px solid var(--line);
+      border-radius:999px;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .progress > span{
+      display:block;
+      height:100%;
+      width:66%;
+      background:var(--red);
+    }
+
+    /* Content */
+    .wrap{
+      max-width:900px;
+      margin:0 auto;
+      padding:22px 14px 60px;
+      text-align:left;
+    }
+    h1{
+      text-align:left;
+      margin:0 0 10px 0;
+      font-size:36px;
+      line-height:1.15;
+      letter-spacing:-0.3px;
+    }
+
+    /* ✅ Fix da “mensagem que separou”:
+       remove os <br><br> e controla espaçamento com CSS */
+    .sub{
+      text-align:left;
+      margin:0;
+      font-size:15px;
+      line-height:1.55;
+      color:#111;
+      max-width:840px;
+    }
+    .sub .p{
+      margin:0 0 10px 0; /* espaçamento consistente */
+    }
+    .sub small{
+      display:block;
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .date-badge{
+      display:inline-block;
+      margin-top:12px;
+      padding:6px 12px;
+      border-radius:20px;
+      font-size:12px;
+      background:#f3f4f6;
+      border:1px solid #e5e7eb;
+      font-weight:600;
+    }
+
+    /* Player */
+    .player{
+      margin:18px auto 12px;
+      max-width:860px;
+      background:#000;
+      border-radius:12px;
+      overflow:hidden;
+      padding:0;
+      border:0;
+    }
+    .player-inner{
+      width:100%;
+      background:#000;
+      display:block;
+      padding:0;
+      border:0;
+      border-radius:0;
+      line-height:0; /* ✅ remove “respiro”/faixa */
+    }
+
+    /* ✅ remove de vez a faixa preta com texto */
+    .player-note{display:none !important;}
+
+    /* Watching */
+    .watching{
+      font-size:13px;
+      color:#374151;
+      font-weight:500;
+      margin-top:6px;
+    }
+    .live-dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#d32f2f;
+      display:inline-block;
+      margin-right:8px;
+      position:relative;
+      top:-1px;
+      animation: livePulse 1.9s ease-in-out infinite;
+    }
+    @keyframes livePulse{
+      0%   { transform: scale(1);   opacity: .35; }
+      50%  { transform: scale(1.25);opacity: 1;   }
+      100% { transform: scale(1);   opacity: .35; }
+    }
+
+    /* CTA slot */
+    .cta-slot{
+      margin:6px auto 10px;
+      max-width:860px;
+      min-height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+    }
+    .cta-box{
+      width:100%;
+      max-width:520px;
+      padding:10px 10px 0;
+    }
+    .cta-btn{
+      display:block;
+      width:100%;
+      background:var(--green);
+      color:#fff;
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:.2px;
+      border-radius:6px;
+      padding:13px 14px;
+      font-size:14px;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow:0 6px 14px rgba(0,0,0,.08);
+      text-align:center;
+    }
+    .cta-under{
+      display:inline-block;
+      margin-top:8px;
+      font-size:12px;
+      color:#2563eb;
+      text-decoration:underline;
+      cursor:pointer;
+    }
+    .hidden{display:none !important}
+
+    /* Comments */
+    .comments{
+      max-width:860px;
+      margin:18px auto 0;
+      text-align:left;
+      border-top:none;
+      padding-top:0;
+      background:#fff;
+    }
+    .comments-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:14px;
+      color:#6b7280;
+      padding:14px 0;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      margin:0;
+      background:#fff;
+    }
+    .fb-badge{
+      background:#1877f2;
+      color:#fff;
+      font-weight:800;
+      width:18px;
+      height:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      font-size:12px;
+      line-height:1;
+      position:relative;
+      top:1px;
+      flex:0 0 auto;
+    }
+    .new-comment{
+      margin-left:10px;
+      color:#1877f2;
+      font-size:12px;
+      font-weight:500;
+      animation: fadeInOut 3s ease forwards;
+    }
+    @keyframes fadeInOut{
+      0%{opacity:0; transform:translateY(-3px);}
+      20%{opacity:1;}
+      80%{opacity:1;}
+      100%{opacity:0; transform:translateY(-3px);}
+    }
+
+    .cmt{
+      display:flex;
+      gap:10px;
+      padding:10px 0;
+      border-top:none;
+      border-bottom:1px solid #f3f4f6;
+      background:#fff;
+    }
+    .avatar-img{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      object-fit:cover;
+      flex:0 0 auto;
+    }
+    .cmt .meta{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:2px;
+    }
+    .cmt .name{
+      font-weight:700;
+      color:#111;
+      font-size:12px;
+    }
+    .cmt .text{
+      margin-top:4px;
+      font-size:13px;
+      color:#111;
+      line-height:1.35;
+    }
+    .cmt .actions{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    @media (max-width:520px){
+      .player{ max-width:100%; border-radius:14px; }
+      .wrap{ padding:18px 12px 50px; }
+    }
+
+    /* ✅ force embed to stick perfectly */
+    #ifr_698e5dac44e6bfed356db5d6_wrapper{ width:100% !important; margin:0 !important; }
+    #ifr_698e5dac44e6bfed356db5d6_aspect{ border-radius:0 !important; margin:0 !important; }
+    #ifr_698e5dac44e6bfed356db5d6{ border-radius:0 !important; display:block; }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    You were one of those selected to attend this presentation.
+  </div>
+
+  <div class="track">
+    <div class="track-inner">
+      <div class="crumb"><span><b>Advertorial</b></span></div>
+      <div class="progress" aria-label="Progress"><span></span></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <h1>
+      If someone has already lost interest in you,
+      you probably triggered the wrong psychological switch.
+    </h1>
+
+    <!-- ✅ texto reajustado (sem <br><br>) -->
+    <div class="sub">
+      <p class="p">
+        There is a specific psychological mechanism that makes someone
+        chase you… or quietly downgrade you to an option.
+        The difference comes down to something almost nobody notices.
+      </p>
+      <small>Watch the full explanation before access is removed.</small>
+    </div>
+
+    <span class="date-badge">Limited Presentation Access</span>
+
+    <!-- PLAYER -->
+    <div class="player">
+      <div class="player-inner" id="playerArea">
+        <!-- VTURB / CONVERTEAI EMBED (ONLY ONE) -->
+        <div id="ifr_698e5dac44e6bfed356db5d6_wrapper" style="margin:0 auto;width:100%;">
+          <div style="position:relative;padding:56.25% 0 0 0;" id="ifr_698e5dac44e6bfed356db5d6_aspect">
+            <iframe frameborder="0" allowfullscreen
+              src="about:blank"
+              id="ifr_698e5dac44e6bfed356db5d6"
+              style="position:absolute;top:0;left:0;width:100%;height:100%;"
+              referrerpolicy="origin"
+              onload="this.onload=null,this.src='https://scripts.converteai.net/0010d45d-617b-41a8-968d-a09f021a6fb7/players/698e5dac44e6bfed356db5d6/v4/embed.html'+(location.search||'?')+'&vl='+encodeURIComponent(location.href)">
+            </iframe>
+          </div>
+        </div>
+
+        <script>
+          var s=document.createElement("script");
+          s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js";
+          s.async=true;
+          document.head.appendChild(s);
+        </script>
+      </div>
+    </div>
+
+    <!-- WATCHING -->
+    <div class="watching" id="watchingBox">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="watchingCount">601</span> people are watching this presentation right now.
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-slot" id="oferta">
+      <div class="cta-box hidden" id="ctaBox">
+        <a class="cta-btn" id="ctaBtn" href="SEU_CHECKOUT_URL" onclick="fbq('track','InitiateCheckout');">
+          Unlock The Switch Now
+        </a>
+        <span class="cta-under" onclick="document.getElementById('ctaBtn').click()">
+          Add to cart
+        </span>
+      </div>
+    </section>
+
+    <!-- COMMENTS -->
+    <section class="comments">
+      <h3 class="comments-title">
+        <span class="fb-badge">f</span>
+        Showing <span id="visibleComments">6</span> of <span id="totalComments">322</span> comments
+        <span id="newCommentNotice" class="new-comment hidden">+1 new comment</span>
+      </h3>
+
+      <div class="cmt">
+        <img src="michael.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Michael</span> · 18 min</div>
+          <div class="text">
+            I thought I just “wasn’t enough.” That maybe I wasn’t attractive or interesting anymore.
+            Turns out… I was triggering the wrong response without realizing it. That hit me hard.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="jessica.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Jessica</span> · 32 min</div>
+          <div class="text">
+            I was scared this would be manipulative. It’s not. It’s about understanding how attraction actually works —
+            and finally stopping the behavior that makes someone slowly pull away.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="daniel.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Daniel</span> · 47 min</div>
+          <div class="text">
+            The worst part isn’t them losing interest. It’s not knowing WHY.
+            When he explained the psychological switch… everything made sense.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="samantha.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Samantha</span> · 1 h</div>
+          <div class="text">
+            I kept giving more, texting more, trying harder. And the more I tried… the colder it felt.
+            This showed me exactly where I was lowering my own value.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="ryan.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Ryan</span> · 1 h</div>
+          <div class="text">
+            I almost closed the page. I thought, “This won’t work for me.”
+            But when the mechanism was explained… I realized I had been repeating the same mistake for months.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="olivia.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Olivia</span> · 2 h</div>
+          <div class="text">
+            This isn’t about lines or scripts. It’s about understanding the emotional trigger that makes someone WANT to invest in you.
+            That difference changes everything.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="chris.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Chris</span> · 2 h</div>
+          <div class="text">
+            My biggest fear was being replaced. Seeing someone slowly detach while pretending everything is fine.
+            This gave me clarity — and confidence.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="emily.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Emily</span> · 3 h</div>
+          <div class="text">
+            I kept asking myself, “Why do they lose interest after a while?” It wasn’t chemistry.
+            It was a subtle dynamic I didn’t understand. Now I do.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+      <div class="cmt">
+        <img src="jason.jpg" class="avatar-img" alt="" />
+        <div>
+          <div class="meta"><span class="name">Jason</span> · 4 h</div>
+          <div class="text">
+            If you're tired of feeling like an option instead of a priority… watch until the button appears.
+            That moment explains everything.
+          </div>
+          <div class="actions">Like · Reply</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // Toggle watching counter
+    const USE_WATCHING_COUNTER = true;
+    const watchingBox = document.getElementById('watchingBox');
+    if (!USE_WATCHING_COUNTER && watchingBox) watchingBox.classList.add('hidden');
+
+    // VTurb delay should call: window.showCTA()
+    window.showCTA = function () {
+      const box = document.getElementById('ctaBox');
+      if (box && box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        document.getElementById('oferta')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    // Watching counter small fluctuation
+    if (USE_WATCHING_COUNTER) {
+      const el = document.getElementById('watchingCount');
+      let n = parseInt(el?.innerText || '601', 10);
+      setInterval(() => {
+        const delta = Math.floor(Math.random() * 7) - 3; // -3..+3
+        n = Math.max(120, n + delta);
+        if (el) el.innerText = String(n);
+      }, 3500);
+    }
+
+    // +1 new comment every 120s
+    setInterval(() => {
+      const total = document.getElementById("totalComments");
+      const notice = document.getElementById("newCommentNotice");
+      if (!total || !notice) return;
+
+      const newTotal = parseInt(total.innerText, 10) + 1;
+      total.innerText = String(newTotal);
+
+      notice.classList.remove("hidden");
+      setTimeout(() => notice.classList.add("hidden"), 3000);
+    }, 120000);
+  </script>
+
+</body>
+</html>
